@@ -1,0 +1,15 @@
+#include <iostream>
+#include <string>
+
+int main() {
+    std::cout << "========================\n";
+    std::cout << "       ZENITH MOD       \n";
+    std::cout << "========================\n";
+
+    std::cout << "Version: 1.0.0\n";
+    std::cout << "Language: C++\n";
+    std::cout << "Platform: Windows\n";
+    std::cout << "Status: Initialized\n";
+
+    return 0;
+}
