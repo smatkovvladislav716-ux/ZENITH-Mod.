@@ -1,15 +1,26 @@
-#include <iostream>
-#include <string>
+const char* pages[] = {
+    "Dashboard",
+    "Session Selector",
+    "Vehicle Catalog",
+    "Player Stats",
+    "Heists",
+    "Settings",
+    "About"
+};
+else if (page == "Heists") {
+    ImGui::Text("HEISTS");
+    ImGui::Separator();
 
-int main() {
-    std::cout << "========================\n";
-    std::cout << "       ZENITH MOD       \n";
-    std::cout << "========================\n";
+    ImGui::BulletText("Cayo Perico");
+    ImGui::BulletText("Diamond Casino");
+    ImGui::BulletText("Doomsday Heist");
+    ImGui::BulletText("Pacific Standard");
+    ImGui::BulletText("Fleeca Job");
+    ImGui::BulletText("Prison Break");
+    ImGui::BulletText("Cluckin' Bell Farm Raid");
+    ImGui::BulletText("Dr. Dre Contract");
 
-    std::cout << "Version: 1.0.0\n";
-    std::cout << "Language: C++\n";
-    std::cout << "Platform: Windows\n";
-    std::cout << "Status: Initialized\n";
-
-    return 0;
+    ImGui::TextDisabled(
+        "Heist progress tracker"
+    );
 }
