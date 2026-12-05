@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.20)
 
 project(ZENITH VERSION 1.0.0 LANGUAGES CXX)
@@ -7,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
+# GLFW
 FetchContent_Declare(
     glfw
     GIT_REPOSITORY https://github.com/glfw/glfw.git
@@ -15,6 +17,7 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(glfw)
 
+# Dear ImGui
 FetchContent_Declare(
     imgui
     GIT_REPOSITORY https://github.com/ocornut/imgui.git
@@ -27,7 +30,8 @@ if(NOT imgui_POPULATED)
     FetchContent_Populate(imgui)
 endif()
 
-add_library(imgui
+# ImGui library
+add_library(imgui STATIC
     ${imgui_SOURCE_DIR}/imgui.cpp
     ${imgui_SOURCE_DIR}/imgui_draw.cpp
     ${imgui_SOURCE_DIR}/imgui_tables.cpp
@@ -43,10 +47,16 @@ target_include_directories(imgui PUBLIC
 
 target_link_libraries(imgui PUBLIC glfw)
 
-add_executable(ZENITH main.cpp)
+# OpenGL
+find_package(OpenGL REQUIRED)
+
+# ZENITH application
+add_executable(ZENITH
+    main.cpp
+)
 
 target_link_libraries(ZENITH PRIVATE
     imgui
     glfw
-    opengl32
+    OpenGL::GL
 )
